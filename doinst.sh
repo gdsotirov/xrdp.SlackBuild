@@ -77,7 +77,7 @@ XRDP_USER=xrdp
 
 # Check and create xrdp system group
 if ! getent group "${XRDP_GROUP}" >/dev/null 2>&1; then
-  echo -n "Creating '${XRDP_GROUP}' system group... "
+  echo -n "Creating '${XRDP_GROUP}' system group (GID: ${XRDP_ID})... "
   groupadd --gid ${XRDP_ID} --system "${XRDP_GROUP}"
   if [ $? -eq 0 ]; then
     echo "Done."
@@ -95,13 +95,17 @@ fi
 
 # Check and create xrdp system user
 if ! getent passwd ${XRDP_USER} >/dev/null 2>&1; then
-    echo -n "Creating '${XRDP_USER}' system user..."
-    useradd --gid "${XRDP_GROUP}" \
-            --home-dir /usr/libexec/xrdp \
-            --shell /bin/false \
-            --system \
-            --uid ${XRDP_ID} \
-            "${XRDP_USER}"
+  echo -n "Creating '${XRDP_USER}' system user (UID: ${XRDP_ID})..."
+  useradd \
+          --comment "xrdp daemon" \
+          --gid "${XRDP_GROUP}" \
+          --home-dir /usr/lib/xrdp \
+          --no-create-home \
+          --no-user-group \
+          --shell /bin/false \
+          --system \
+          --uid ${XRDP_ID} \
+          "${XRDP_USER}"
   if [ $? -eq 0 ]; then
     echo "Done."
   else
