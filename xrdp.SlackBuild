@@ -116,7 +116,9 @@ rm --force --recursive $PKG/etc/init.d
 ( cd $PKG/etc/${NAME}; rm --force cert.pem key.pem rsakeys.ini )
 # Avoid clobbering configuration files
 for ini_file in $PKG/etc/${NAME}/*.ini; do
-  mv "${ini_file}" "${ini_file}.new"
+  if [ -f "${ini_file}" ]; then
+    mv "${ini_file}" "${ini_file}.new"
+  fi
 done
 ( cd $PKG/etc/${NAME}
   mv pulse/default.pa pulse/default.pa.new
