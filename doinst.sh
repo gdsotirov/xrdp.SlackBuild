@@ -85,17 +85,17 @@ if ! getent group "${XRDP_GROUP}" >/dev/null 2>&1; then
     echo "Fail!"
   fi
 else
-  xdrp_gid=$(id -g "${XRDP_GROUP}")
-  echo -n "Group '${XRDP_GROUP}' already exists (GID: ${xdrp_gid}"
+  xrdp_gid=$(id -g "${XRDP_GROUP}")
+  echo -n "Group '${XRDP_GROUP}' already exists (GID: ${xrdp_gid}"
   if [ ${xrdp_gid} -ne ${XRDP_ID} ]; then
-    echo ", expected ${XRDP_ID}"
+    echo -n ", expected ${XRDP_ID}"
   fi
   echo ")."
 fi
 
 # Check and create xrdp system user
 if ! getent passwd ${XRDP_USER} >/dev/null 2>&1; then
-  echo -n "Creating '${XRDP_USER}' system user (UID: ${XRDP_ID})..."
+  echo -n "Creating '${XRDP_USER}' system user (UID: ${XRDP_ID})... "
   useradd \
           --comment "xrdp daemon" \
           --gid "${XRDP_GROUP}" \
@@ -112,10 +112,10 @@ if ! getent passwd ${XRDP_USER} >/dev/null 2>&1; then
     echo "Fail!"
   fi
 else
-  xdrp_uid=$(id -u "${XRDP_USER}")
+  xrdp_uid=$(id -u "${XRDP_USER}")
   echo -n "User '${XRDP_USER}' already exists (UID: ${xrdp_uid}"
   if [ ${xrdp_uid} -ne ${XRDP_ID} ]; then
-    echo ", expected ${XRDP_ID}"
+    echo -n ", expected ${XRDP_ID}"
   fi
   echo ")."
 fi
