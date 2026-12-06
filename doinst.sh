@@ -21,12 +21,14 @@ fi
 config etc/default/xrdp.new
 config etc/pam.d/xrdp-sesman.new
 config etc/rc.d/rc.xrdp.new
+config etc/xrdp/km-00000405.ini.new
 config etc/xrdp/km-00000406.ini.new
 config etc/xrdp/km-00000407.ini.new
 config etc/xrdp/km-00000409.ini.new
 config etc/xrdp/km-0000040a.ini.new
 config etc/xrdp/km-0000040b.ini.new
 config etc/xrdp/km-0000040c.ini.new
+config etc/xrdp/km-0000040e.ini.new
 config etc/xrdp/km-00000410.ini.new
 config etc/xrdp/km-00000411.ini.new
 config etc/xrdp/km-00000412.ini.new
@@ -35,6 +37,9 @@ config etc/xrdp/km-00000415.ini.new
 config etc/xrdp/km-00000416.ini.new
 config etc/xrdp/km-00000419.ini.new
 config etc/xrdp/km-0000041d.ini.new
+config etc/xrdp/km-0000041f.ini.new
+config etc/xrdp/km-00000424.ini.new
+config etc/xrdp/km-00000426.ini.new
 config etc/xrdp/km-00000807.ini.new
 config etc/xrdp/km-00000809.ini.new
 config etc/xrdp/km-0000080a.ini.new
@@ -43,6 +48,7 @@ config etc/xrdp/km-00000813.ini.new
 config etc/xrdp/km-00000816.ini.new
 config etc/xrdp/km-0000100c.ini.new
 config etc/xrdp/km-00010409.ini.new
+config etc/xrdp/km-00010426.ini.new
 config etc/xrdp/km-19360409.ini.new
 config etc/xrdp/pulse/default.pa.new
 config etc/xrdp/reconnectwm.sh.new
