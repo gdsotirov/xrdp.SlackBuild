@@ -77,17 +77,20 @@ CONFFLAGS=" --build="${ARCH}-slackware-linux" \
 CFLAGS="$SLKCFLAGS -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE" \
 CXXFLAGS="$SLKCFLAGS -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE" \
 ./configure ${CONFFLAGS} \
-            --enable-shared=yes \
-            --enable-static=no \
+            --enable-fuse \
             --enable-ipv6 \
             --enable-jpeg \
-            --enable-tjpeg \
-            --enable-fuse \
-            --enable-opus \
             --enable-mp3lame \
-            --enable-pixman \
+            --enable-opus \
             --enable-painter \
-            --enable-rfxcodec || exit 60
+            --enable-pam \
+            --enable-pixman \
+            --enable-rfxcodec \
+            --enable-shared=yes \
+            --enable-static=no \
+            --enable-tjpeg \
+            --with-freetype2=yes \
+            --with-x || exit 60
 cd libpainter && ./configure \
             ${CONFFLAGS} \
             --enable-shared=no \
