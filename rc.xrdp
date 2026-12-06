@@ -40,7 +40,7 @@ fi
 xrdp_start()
 {
   echo -n "Starting: xrdp and sesman . . "
-  $SBINDIR/xrdp >> $LOG
+  sudo --user=xrdp -- $SBINDIR/xrdp >> $LOG
   $SBINDIR/xrdp-sesman >> $LOG
   echo "."
   sleep 1
