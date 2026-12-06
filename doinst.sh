@@ -120,3 +120,15 @@ else
   echo ")."
 fi
 
+if [ ! -f /var/log/xrdp.log ]; then
+  touch /var/log/xrdp.log
+fi
+# Adjust permissions
+chgrp xrdp /etc/xrdp/key.pem
+chmod 0600 /var/log/xrdp.log
+chmod 0640 /etc/xrdp/key.pem
+chmod 0644 /etc/xrdp/cert.pem
+chown xrdp /etc/xrdp/rsakeys.ini
+chown xrdp /var/log/xrdp.log
+chown xrdp: /var/run/xrdp
+
