@@ -63,15 +63,15 @@ fi
 # Run autoreconf to apply the patch on .in files
 autoreconf --force --install --verbose || exit 5
 CONFFLAGS=" --build="${ARCH}-slackware-linux" \
-            --host="${ARCH}-slackware-linux" \
-            --prefix=/usr \
-            --libdir=/usr/lib${LIBDIRSUFFIX} \
-            --sysconfdir=/etc \
-            --localstatedir=/var \
-            --docdir=/usr/doc \
-            --mandir=/usr/man \
+            --disable-dependency-tracking \
             --disable-silent-rules \
-            --disable-dependency-tracking"
+            --docdir=/usr/doc \
+            --host="${ARCH}-slackware-linux" \
+            --libdir=/usr/lib${LIBDIRSUFFIX} \
+            --localstatedir=/var \
+            --mandir=/usr/man \
+            --prefix=/usr \
+            --sysconfdir=/etc "
 #           --enable-xrdpvr      # Slackware is not supported
 #           --enable-neutrinordp # Not available for Slackware
 CFLAGS="$SLKCFLAGS -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE" \
@@ -100,6 +100,9 @@ cd librfxcodec && ./configure \
             --enable-shared=no \
             --enable-static=yes && cd .. || exit 62
 
+# Correct XRDP_PID_PATH
+find . -name Makefile -exec sed --expression 's|\(XRDP_PID_PATH.*\?/run\)|\1/xrdp|' --in-place {} \;
+
 # Build & install
 make --jobs || exit 7
 make DESTDIR=$PKG install || exit 8
@@ -122,8 +125,9 @@ done
 ( cd $PKG/etc/default; mv ${NAME} ${NAME}.new )
 # Rename PAM configuration file to .new
 ( cd $PKG/etc/pam.d; mv ${NAME}-sesman ${NAME}-sesman.new )
-# Create log directory
-install --mode 755 --directory $PKG/var/log
+# Create directories
+install --directory --mode 0755 $PKG/var/log
+install --directory --mode 0755 $PKG/var/run/${NAME}
 
 # Prepare the package
 bin_perms $PKG
