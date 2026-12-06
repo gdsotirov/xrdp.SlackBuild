@@ -71,3 +71,48 @@ if [ ! -f etc/xrdp/cert.pem ]; then \
   -config /etc/ssl/openssl.cnf; \
 fi
 
+XRDP_ID=389
+XRDP_GROUP=xrdp
+XRDP_USER=xrdp
+
+# Check and create xrdp system group
+if ! getent group "${XRDP_GROUP}" >/dev/null 2>&1; then
+  echo -n "Creating '${XRDP_GROUP}' system group... "
+  groupadd --gid ${XRDP_ID} --system "${XRDP_GROUP}"
+  if [ $? -eq 0 ]; then
+    echo "Done."
+  else
+    echo "Fail!"
+  fi
+else
+  xdrp_gid=$(id -g "${XRDP_GROUP}")
+  echo -n "Group '${XRDP_GROUP}' already exists (GID: ${xdrp_gid}"
+  if [ ${xrdp_gid} -ne ${XRDP_ID} ]; then
+    echo ", expected ${XRDP_ID}"
+  fi
+  echo ")."
+fi
+
+# Check and create xrdp system user
+if ! getent passwd ${XRDP_USER} >/dev/null 2>&1; then
+    echo -n "Creating '${XRDP_USER}' system user..."
+    useradd --gid "${XRDP_GROUP}" \
+            --home-dir /usr/libexec/xrdp \
+            --shell /bin/false \
+            --system \
+            --uid ${XRDP_ID} \
+            "${XRDP_USER}"
+  if [ $? -eq 0 ]; then
+    echo "Done."
+  else
+    echo "Fail!"
+  fi
+else
+  xdrp_uid=$(id -u "${XRDP_USER}")
+  echo -n "User '${XRDP_USER}' already exists (UID: ${xrdp_uid}"
+  if [ ${xrdp_uid} -ne ${XRDP_ID} ]; then
+    echo ", expected ${XRDP_ID}"
+  fi
+  echo ")."
+fi
+
